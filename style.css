@@ -1,0 +1,91 @@
+:root {
+  color-scheme: light;
+  font-family: system-ui, "Yu Gothic UI", sans-serif;
+  color: #19332c;
+  background: #f3f6f1;
+  accent-color: #18624d;
+  --surface: #fff;
+  --border: #d9e4da;
+  --control: #f7faf7;
+  --control-border: #7d9a8d;
+  --muted: #485e55;
+  --accent: #18624d;
+  --on-accent: #fff;
+  --error: #a12525;
+  --read-size: 18px;
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  color: #edf4ee;
+  background: #13201c;
+  --surface: #1c2c26;
+  --border: #344a41;
+  --control: #263a32;
+  --control-border: #789487;
+  --muted: #b5c8be;
+  --accent: #a6e0c7;
+  --on-accent: #153729;
+  --error: #ffb7af;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    color: #edf4ee;
+    background: #13201c;
+    --surface: #1c2c26;
+    --border: #344a41;
+    --control: #263a32;
+    --control-border: #789487;
+    --muted: #b5c8be;
+    --accent: #a6e0c7;
+    --on-accent: #153729;
+    --error: #ffb7af;
+  }
+}
+:root[data-read-size="16"] { --read-size: 16px; }
+:root[data-read-size="22"] { --read-size: 22px; }
+:root[data-read-size="26"] { --read-size: 26px; }
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; }
+main { max-width: 720px; margin: auto; padding: 24px 16px max(32px, env(safe-area-inset-bottom)); }
+header { padding: 12px 4px 18px; }
+h1 { margin: 0; font-size: clamp(2rem, 8vw, 3rem); letter-spacing: -.04em; }
+h2 { margin: 0 0 14px; font-size: 1.2rem; }
+.card { background: var(--surface); border: 1px solid var(--border); border-radius: 20px; padding: 16px; margin-bottom: 14px; }
+.actions, .views { display: flex; flex-wrap: wrap; gap: 8px; }
+.actions > button, .views > button { flex: 1 1 auto; }
+button, summary, input, textarea, select { font: inherit; }
+button { min-height: 48px; padding: 8px 12px; border: 1px solid var(--control-border); border-radius: 10px; background: var(--control); color: inherit; font-weight: 650; cursor: pointer; }
+button:disabled { opacity: .55; cursor: default; }
+.primary, button[aria-pressed="true"] { background: var(--accent); color: var(--on-accent); border-color: var(--accent); }
+.wide { width: 100%; }
+.hint { color: var(--muted); font-size: .9rem; line-height: 1.6; overflow-wrap: anywhere; }
+[role="alert"] { color: var(--error); line-height: 1.6; }
+.views { margin-bottom: 15px; }
+#preview { display: block; max-width: 100%; max-height: 65vh; margin: auto; object-fit: contain; }
+textarea { display: block; width: 100%; margin-top: 6px; padding: 12px; border: 1px solid var(--control-border); border-radius: 10px; color: inherit; background: var(--surface); line-height: 1.8; resize: vertical; font-size: max(16px, 1rem); }
+.reader { font-size: var(--read-size); line-height: 1.9; overflow-wrap: anywhere; }
+.reader p { margin: 0; white-space: pre-wrap; }
+.reader figure { margin: 12px 0; }
+.reader figure button { display: block; width: 100%; }
+.reader img { display: block; max-width: 100%; max-height: 50vh; margin: auto; object-fit: contain; }
+figcaption { font-size: .9rem; color: var(--muted); }
+.output, details { margin-top: 14px; }
+fieldset { min-width: 0; margin: 0; padding: 0; border: 0; }
+.page-fields { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 170px), 1fr)); gap: 8px; margin-bottom: 12px; }
+.field { display: grid; gap: 4px; margin-top: 8px; min-width: 0; }
+.field input, .field select { width: 100%; min-width: 0; min-height: 44px; padding: 6px 8px; font-size: max(16px, 1rem); }
+#library-list { max-height: 45vh; overflow: auto; overflow-wrap: anywhere; }
+#library-list h3, #library-list h4 { margin: 12px 0 6px; }
+#library-list h4 { color: var(--muted); font-size: .95rem; }
+.page-row { display: block; width: 100%; margin-bottom: 6px; text-align: left; overflow-wrap: anywhere; }
+.page-row[aria-current="true"] { border: 2px solid var(--accent); }
+summary { padding: 12px 0; cursor: pointer; }
+dialog { width: min(680px, calc(100% - 24px)); max-height: 90vh; max-height: 90dvh; padding: 16px; border: 1px solid var(--control-border); border-radius: 16px; color: inherit; background: var(--surface); }
+dialog::backdrop { background: #10251dcc; }
+#crop-canvas { display: block; max-width: 100%; max-height: 49vh; margin: 0 auto 12px; touch-action: none; cursor: crosshair; }
+.coordinates { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; margin-bottom: 12px; font-size: .85rem; }
+.coordinates input { display: block; width: 100%; min-height: 44px; font-size: 1rem; }
+#zoom-image { display: block; width: 100%; height: auto; margin-top: 12px; }
+@media (min-width: 560px) { .card { padding: 22px; } }
