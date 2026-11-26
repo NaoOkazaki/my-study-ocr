@@ -549,6 +549,30 @@ async function backup() {
   }, "バックアップを作成できませんでした。");
 }
 
+async function importCapture(input) {
+  const file = takeFile(input);
+  if (!file) return;
+  message("capture-status", "撮影した教材を取り込んでいます…");
+  await withBusy(async () => {
+    if (!await flushSave()) {
+      message("capture-status", "編集中のページを保存してから、もう一度取り込んでください。");
+      return;
+    }
+    const data = JSON.parse(await file.text());
+    if (data?.format !== "my-study-ocr-capture-v1" || typeof data.text !== "string") {
+      throw new Error("capture format");
+    }
+    const bytes = Uint8Array.from(atob(data.text), (character) => character.charCodeAt(0));
+    const text = new TextDecoder("utf-8", { fatal: true }).decode(bytes);
+    const blob = dataToBlob({ data: data.image, type: "image/jpeg" });
+    const record = defaultPage({ source: { name: file.name.replace(/\.json$/i, "") + ".jpg", blob }, text, figures: [] });
+    await addPage(record);
+    showView("edit");
+    message("capture-status", "元画像と本文を新しい学習ページに保存しました。");
+  }, "教材ファイルを取り込めませんでした。ショートカットで作成した JSON を選んでください。");
+  if (!byId("error").hidden) message("capture-status");
+}
+
 async function restore(input) {
   const file = takeFile(input);
   if (!file) return;
@@ -658,6 +682,8 @@ byId("text-file").addEventListener("change", (event) => {
 byId("new-page").addEventListener("click", () => withBusy(async () => {
   if (await flushSave()) await addPage(defaultPage());
 }, "新しいページを作成できませんでした。"));
+byId("import-capture").addEventListener("click", () => byId("capture-file").click());
+byId("capture-file").addEventListener("change", (event) => importCapture(event.currentTarget));
 byId("delete-page").addEventListener("click", () => withBusy(async () => {
   if (!window.confirm("このページを削除しますか？")) return;
   clearTimeout(saveTimer);

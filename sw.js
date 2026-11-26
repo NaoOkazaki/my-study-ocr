@@ -2,7 +2,7 @@
 
 // アプリの静的ファイルを変更したらキャッシュの版を更新する。
 const cachePrefix = "my-study-ocr-shell-" + self.registration.scope + "-";
-const cacheName = cachePrefix + "1";
+const cacheName = cachePrefix + "2";
 const shell = new URL("index.html", self.registration.scope).href;
 const assets = new Set([
   "index.html", "style.css", "storage.js", "app.js", "manifest.webmanifest",

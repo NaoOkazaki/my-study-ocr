@@ -21,9 +21,12 @@
       <h2 id="library-title">教材一覧</h2>
       <fieldset id="library-controls" disabled>
         <div class="actions">
-          <button id="new-page" type="button" class="primary">新しいページ</button>
+          <button id="import-capture" type="button" class="primary">撮影した教材を取り込む</button>
+          <input id="capture-file" type="file" accept=".json,application/json" hidden>
+          <button id="new-page" type="button">新しいページ</button>
           <button id="show-bookmarks" type="button" aria-pressed="false">しおりのみ</button>
         </div>
+        <p id="capture-status" class="hint" role="status" hidden></p>
         <label class="field">キーワード検索
           <input id="search" type="search" placeholder="教材名・章・ページ番号・本文">
         </label>
